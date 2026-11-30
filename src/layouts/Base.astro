@@ -48,10 +48,10 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         src: url('/fonts/MonaspaceXenon-700.woff2') format('woff2');
       }
       :root {
-        color-scheme: light dark;
-        --accent: #3b82f6;
-        --border: #8883;
-        --muted: color-mix(in srgb, currentColor 60%, transparent);
+        color-scheme: light;
+        --accent: #7553d5;
+        --border: #dfe2eb;
+        --muted: #737b8d;
         --radius: 0.6rem;
         --font-body: 'Monaspace Neon', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
         --font-head: 'Monaspace Xenon', 'Monaspace Neon', ui-monospace, monospace;
@@ -59,14 +59,18 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       * { box-sizing: border-box; }
       body {
         font-family: var(--font-body);
+        color: #242a3b;
         line-height: 1.5;
-        max-width: 40rem;
+        max-width: 44rem;
         margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
+        padding: 3.25rem 1.25rem 4rem;
+        background:
+          radial-gradient(ellipse at 10% 0%, #eee9ff 0, transparent 34rem),
+          linear-gradient(180deg, #faf9fd 0%, #f5f6fb 70%);
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
-      .tagline { margin: 0; color: var(--muted); }
+      header { margin-bottom: 1.7rem; }
+      h1 { margin: 0 0 0.4rem; font-size: 1.7rem; font-family: var(--font-head); letter-spacing: -0.025em; color: #302748; }
+      .tagline { max-width: 36rem; margin: 0; color: var(--muted); font-size: 0.9rem; }
 
       form {
         display: flex;
@@ -153,7 +157,12 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         border-radius: var(--radius);
       }
 
-      footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      footer { margin-top: 1.1rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+      @media (max-width: 34rem) {
+        body { padding: 2rem 1rem 3rem; }
+        h1 { font-size: 1.4rem; }
+      }
     </style>
   </head>
   <body>
