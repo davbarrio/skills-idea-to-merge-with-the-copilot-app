@@ -152,6 +152,7 @@
   .bookmarks-panel {
     --panel-border: #e4e6ee;
     --panel-muted: #737b8d;
+    font-family: var(--font-body);
     padding: 1.4rem;
     border: 1px solid var(--panel-border);
     border-radius: 1.1rem;
@@ -166,6 +167,13 @@
     align-items: end;
     margin: 0 0 0.55rem;
   }
+
+  .bookmarks-panel form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bookmarks-panel input { box-sizing: border-box; }
 
   .field { flex: 1 1 15rem; }
 
@@ -198,6 +206,91 @@
   .hint { margin-bottom: 0.9rem; color: var(--panel-muted); }
   .hint code { color: #6243bb; }
 
+  .bookmarks-panel .list-title { font-family: var(--font-head); }
+
+  #list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+  }
+
+  #list-header[hidden],
+  #empty-state[hidden] { display: none; }
+
+  #list-header :global(.clear) {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--panel-border);
+    border-radius: 0.55rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  #bookmark-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #bookmark-list :global(.bookmark) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--panel-border);
+    border-radius: 0.7rem;
+    background: #fcfbff;
+  }
+
+  #bookmark-list :global(.bookmark-link) {
+    display: block;
+    min-width: 0;
+    flex: 1 1 16rem;
+    overflow-wrap: anywhere;
+    color: #6243bb;
+    line-height: 1.55;
+    text-decoration-color: #c8b9ef;
+    text-underline-offset: 0.18em;
+  }
+
+  #bookmark-list :global(.bookmark-link):focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid #7553d5;
+    outline-offset: 3px;
+  }
+
+  #bookmark-list :global(.copy) {
+    flex: 0 0 auto;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #d5cbea;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #6243bb;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  #empty-state {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px dashed var(--panel-border);
+    border-radius: 0.7rem;
+    color: var(--panel-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 34rem) {
+    .bookmarks-panel form { grid-template-columns: minmax(0, 1fr); }
+  }
   .feedback {
     min-height: 1.25rem;
     margin: 0 0 0.65rem;

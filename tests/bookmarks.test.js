@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatBookmark, loadBookmarks, normalizeUrl, STORAGE_KEY } from '../src/lib/bookmarks.js';
+import { createSlug, formatBookmark, loadBookmarks, normalizeUrl, STORAGE_KEY } from '../src/lib/bookmarks.js';
+
+test('creates a short base62 slug with the mona- prefix', () => {
+  const values = [0, 0.15, 0.49, 0.99];
+  let index = 0;
+  assert.equal(createSlug(() => values[index++]), 'mona-09uZ');
+});
 
 test('normalizes URLs with and without https:// to the same value', () => {
   assert.equal(normalizeUrl('https://www.example.com'), normalizeUrl('www.example.com'));
